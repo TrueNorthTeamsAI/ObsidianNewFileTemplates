@@ -51,7 +51,7 @@ For a vault with only 5-7 active templates, the intermediate picker modal is unn
 
 ### Phase 1: Type Augmentation for `setSubmenu()`
 
-- [ ] Create `src/types/obsidian-augment.d.ts` with MenuItem type augmentation
+- [x] Create `src/types/obsidian-augment.d.ts` with MenuItem type augmentation
 
 **File:** `src/types/obsidian-augment.d.ts` (NEW)
 
@@ -71,11 +71,11 @@ declare module 'obsidian' {
 
 ### Phase 2: Replace Folder Context Menu with Submenu
 
-- [ ] Modify `registerFolderContextMenu()` in `src/main.ts` to use submenu
-- [ ] Early-return when no templates are configured (hide menu item entirely)
-- [ ] Each submenu item calls `createFileFromTemplate(template, file)` directly, bypassing `openTemplateModal()`
-- [ ] Preserve `openTemplateModal()` method and `TemplateSelectModal` class (still used by command palette)
-- [ ] No import changes needed — all required types already imported
+- [x] Modify `registerFolderContextMenu()` in `src/main.ts` to use submenu
+- [x] Early-return when no templates are configured (hide menu item entirely)
+- [x] Each submenu item calls `createFileFromTemplate(template, file)` directly, bypassing `openTemplateModal()`
+- [x] Preserve `openTemplateModal()` method and `TemplateSelectModal` class (still used by command palette)
+- [x] No import changes needed — all required types already imported
 
 **File:** `src/main.ts` - `registerFolderContextMenu()` method
 
@@ -149,11 +149,11 @@ private registerFolderContextMenu(): void {
 
 ### Phase 3: Replace Ribbon Icon with Template Dropdown
 
-- [ ] Replace the ribbon icon click handler in `onload()` to show a `Menu` dropdown
-- [ ] Keep the icon as `"file-plus"` (no icon change — intentionally preserving the existing icon for visual consistency)
-- [ ] Update the tooltip text from "Create New Templated File" to "New from template"
-- [ ] Determine target folder from active file's parent; fall back to `undefined` (lets `createFileFromTemplate` use template's configured folder)
-- [ ] Add `MouseEvent` type annotation to the callback parameter
+- [x] Replace the ribbon icon click handler in `onload()` to show a `Menu` dropdown
+- [x] Keep the icon as `"file-plus"` (no icon change — intentionally preserving the existing icon for visual consistency)
+- [x] Update the tooltip text from "Create New Templated File" to "New from template"
+- [x] Determine target folder from active file's parent; fall back to `undefined` (lets `createFileFromTemplate` use template's configured folder)
+- [x] Add `MouseEvent` type annotation to the callback parameter
 
 **File:** `src/main.ts` - `onload()` ribbon icon block
 
@@ -196,9 +196,9 @@ this.addRibbonIcon("file-plus", "New from template", (evt: MouseEvent) => {
 
 ### Phase 4: Update Tests
 
-- [ ] Update context menu tests in `src/main.test.ts` to verify submenu behavior
-- [ ] Add ribbon dropdown tests in `src/main.test.ts`
-- [ ] Verify command palette flow is unaffected (regression)
+- [x] Update context menu tests in `src/main.test.ts` to verify submenu behavior
+- [x] Add ribbon dropdown tests in `src/main.test.ts`
+- [x] Verify command palette flow is unaffected (regression)
 
 **File:** `src/main.test.ts` - New/updated test cases
 
@@ -264,8 +264,8 @@ describe("Command palette (regression)", () => {
 
 ### Phase 5: Hotkeys Documentation (No Code Changes)
 
-- [ ] Verify each template appears in Settings -> Hotkeys as "Create a new [Name] File"
-- [ ] Verify assigned hotkeys trigger note creation correctly
+- [x] Verify each template appears in Settings -> Hotkeys as "Create a new [Name] File"
+- [x] Verify assigned hotkeys trigger note creation correctly
 
 The plugin already registers a command per template in `registerTemplateCommands()`. Each template appears in the command palette as "New File Templates: Create a new [Template Name] File", and users can assign hotkeys via Settings -> Hotkeys. No code changes are needed.
 

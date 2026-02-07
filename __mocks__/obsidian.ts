@@ -56,7 +56,10 @@ export class Plugin {
 
   addCommand = jest.fn();
   addSettingTab = jest.fn();
+  addRibbonIcon = jest.fn();
   registerEvent = jest.fn();
+  registerEditorSuggest = jest.fn();
+  registerEditorExtension = jest.fn();
   loadData = jest.fn(() => Promise.resolve(null));
   saveData = jest.fn(() => Promise.resolve());
 }
@@ -299,27 +302,46 @@ export class TFolder {
 export type TAbstractFile = TFile | TFolder;
 
 export class Menu {
+  items: MenuItem[] = [];
+
   addItem(cb: (item: MenuItem) => void): this {
-    cb(new MenuItem());
+    const item = new MenuItem();
+    this.items.push(item);
+    cb(item);
     return this;
   }
 
   addSeparator(): this {
     return this;
   }
+
+  showAtMouseEvent = jest.fn();
 }
 
 export class MenuItem {
+  title: string = "";
+  icon: string = "";
+  callback: (() => void) | null = null;
+  submenu: Menu | null = null;
+
   setTitle(title: string): this {
+    this.title = title;
     return this;
   }
 
   setIcon(icon: string): this {
+    this.icon = icon;
     return this;
   }
 
   onClick(callback: () => void): this {
+    this.callback = callback;
     return this;
+  }
+
+  setSubmenu(): Menu {
+    this.submenu = new Menu();
+    return this.submenu;
   }
 }
 
