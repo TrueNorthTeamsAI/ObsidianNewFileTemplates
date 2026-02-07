@@ -69,3 +69,9 @@ Object.defineProperty(EditorView, "updateListener", {
     of: (_fn: any) => ({}),
   }),
 });
+
+Object.defineProperty(EditorView, "inputHandler", {
+  get: () => ({
+    of: (_fn: any) => ({}),
+  }),
+});

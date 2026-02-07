@@ -65,8 +65,22 @@ export default class FileTemplatePlugin extends Plugin {
     this.addSettingTab(new FileTemplateSettingsTab(this.app, this));
 
     // Add ribbon icon for quick access (especially useful on mobile)
-    this.addRibbonIcon("file-plus", "Create New Templated File", () => {
-      this.openTemplateModal();
+    this.addRibbonIcon("file-plus", "New from template", (evt: MouseEvent) => {
+      const menu = new Menu();
+
+      for (const template of this.settings.templates) {
+        menu.addItem((item) => {
+          item
+            .setTitle(template.name)
+            .onClick(() => {
+              const activeFile = this.app.workspace.getActiveFile();
+              const targetFolder = activeFile?.parent as TFolder | undefined;
+              this.createFileFromTemplate(template, targetFolder);
+            });
+        });
+      }
+
+      menu.showAtMouseEvent(evt);
     });
 
     // Register editor suggest for prompt syntax autocomplete
@@ -132,18 +146,29 @@ export default class FileTemplatePlugin extends Plugin {
       this.app.workspace.on(
         "file-menu",
         (menu: Menu, file: TAbstractFile, source: string) => {
-          // Only add menu item for folders
           if (!(file instanceof TFolder)) {
+            return;
+          }
+
+          if (this.settings.templates.length === 0) {
             return;
           }
 
           menu.addItem((item) => {
             item
-              .setTitle("New Templated File")
-              .setIcon("file-plus")
-              .onClick(() => {
-                this.openTemplateModal(file);
+              .setTitle("New from template")
+              .setIcon("file-plus");
+
+            const submenu = item.setSubmenu();
+            for (const template of this.settings.templates) {
+              submenu.addItem((subItem) => {
+                subItem
+                  .setTitle(template.name)
+                  .onClick(() => {
+                    this.createFileFromTemplate(template, file);
+                  });
               });
+            }
           });
         }
       )
